@@ -88,7 +88,8 @@ function setScene(choice){
   scenario=[site,hour,key].join('-')
   radio('[data-site]',b=>b.dataset.site===site)
   radio('[data-hour]',b=>+b.dataset.hour===hour)
-  $('#headline').innerHTML=site==='fox'?'3 pm scoops.<br><em>9 pm tacos.</em>':'6 pm pizza.<br><em>9 pm? Pass.</em>'
+  const offer = shop ? {cone:'Ice cream', pizza:'Pizza', taco:'Tacos'}[shop.art] : null
+  $('#headline').innerHTML=offer ? `${time(hour)} exit.<br><em>${offer} time.</em>` : `${time(hour)} exit.<br><em>Skip the ad.</em>`
   $('#marquee').textContent='★  '+cinema.name+'  ★'
   const buttons=$('#shops')
   buttons.innerHTML=cinema.shops.map(k=>`<button data-shop="${k}" ${options.includes(k)?'':'disabled'} aria-pressed="${key===k}">${shops[k].name}</button>`).join('')
@@ -107,7 +108,10 @@ function setScene(choice){
   pro.classList.add('playing')
   $('.timer').hidden=!shop||site!=='fox'
   $('#limit').textContent=''
-  if(!shop)return
+  if(!shop){
+    $('#account').textContent='No eligible offer'
+    return
+  }
   $('#account').textContent=shop.name+'  /  '+time(hour)+'  ·  Sample'
   refresh()
 }
