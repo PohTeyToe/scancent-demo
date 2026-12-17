@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6df">
+<title>Aftershow · A Toronto pilot for ScanCent</title>
+<meta name="description" content="Match two Toronto cinemas with nearby advertisers, try a sample offer and check whether another run would pay. An independent ScanCent sales demo.">
+<link rel="icon" href="ticket.svg">
+<link rel="preload" href="fonts/shrikhand400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/anton400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap nav"><div class="brand"><img src="ticket.svg" alt="">Aftershow</div>
+ <div class="byline">Independent <b>ScanCent</b> demo</div>
+ <q>Venues earn from their space and foot traffic</q><div class="links"><button id="sources">Sources</button><button id="motion" aria-label="Pause motion" title="Pause motion"><span></span></button></div></div>
+</header>
+<main class="wrap">
+ <section class="show" aria-label="Pick a cinema and match an advertiser">
+  <div class="intro">
+    <div class="eyebrow"><i>★</i> Toronto &nbsp; / &nbsp; Saturday sample</div>
+    <h1 id="headline"></h1>
+  </div>
+  <div class="controls">
+    <fieldset><legend>Cinema</legend><div class="switch" id="cinemas"><button data-site="fox">Fox Theatre</button><button data-site="revue">Revue Cinema</button></div></fieldset>
+    <fieldset><legend>When the film ends</legend><div class="switch" id="times"><button data-hour="15">3 pm</button><button data-hour="18">6 pm</button><button data-hour="21">9 pm</button><button data-hour="22">10 pm</button></div></fieldset>
+  </div>
+  <div class="stage" id="stage">
+   <div class="proscenium">
+     <div class="sign"><div class="lights"></div><strong id="marquee"></strong><div class="lights"></div></div>
+     <canvas id="poster" width="1998" height="1080" aria-label="Proposed pre-show ad"></canvas>
+     <div class="curtain left"></div><div class="curtain right"></div>
+     <div class="seats"></div><div class="timer" aria-hidden="true"></div>
+   </div>
+  </div>
+  <div class="match" aria-live="polite">
+   <div id="shops" class="shops"></div>
+   <p id="why"></p>
+  </div>
+  <div class="actions">
+    <button class="primary" id="try"><span aria-hidden="true">▶</span> Try the offer</button>
+    <button class="line" id="pitch">Pitch sheet <span aria-hidden="true">↗</span></button>
+    <button class="line" id="ad">Ad PNG <span aria-hidden="true">↓</span></button>
+  </div>
+  <div class="caveat"><div id="slot"></div><p id="limit" role="status"></p></div>
+ </section>
+ <section id="pilot" class="ticket" aria-labelledby="repeat">
+  <div class="ledger">
+   <div class="eyebrow" id="account"></div>
+   <h2 id="repeat">Worth another run?</h2>
+   <div class="fields">
+    <label>Codes used<input id="uses" type="number" inputmode="numeric" min="0" max="9999" step="1" required></label>
+    <label>Extra sales <button id="explain" aria-label="What counts as an extra sale?"><span>?</span></button><input id="extra" type="number" inputmode="numeric" min="0" max="9999" step="1" required></label>
+    <label>Margin / sale ($)<input id="margin" type="number" inputmode="decimal" min="0" max="999.99" step=".01" required></label>
+    <label>Venue fee ($)<input id="fee" type="number" inputmode="decimal" min="0" max="9999.99" step=".01" required></label>
+   </div>
+   <p id="calc"></p>
+   <div class="footnote">Sample CAD before other costs. <button id="reset">Reset sample</button> <button id="csv">Save pilot CSV ↓</button></div>
+  </div>
+  <div class="stub" role="status">
+    <strong id="decision"></strong><b>Advertiser net</b><output id="net"></output>
+    <p id="threshold"></p>
+  </div>
+ </section>
+ <footer>Prospects only. No partnerships, live offers or measured results. <span>Independent concept for ScanCent · KSHIPRA AI LTD</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="paper">
+ <button id="close" aria-label="Close">×</button><div id="content"></div>
+</div></dialog>
+</body>
+</html>
