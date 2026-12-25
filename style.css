@@ -198,7 +198,8 @@ dialog[open]{animation:pop .28s ease-out}
 }
 @media print{
  @page{margin:13mm;size:letter}
- header,main.wrap,#close,#print{display:none}
+ #close,#print{display:none}
+ body:has(dialog[open]) :is(header,main.wrap){display:none}
  html,body,body:has(dialog[open]),dialog[open]{overflow:visible;position:static;max-height:none;max-width:none;width:100%;height:auto;margin:0;background:white}
  dialog::backdrop{background:none;backdrop-filter:none}
  .paper{padding:0;background:white;font-size:11pt}

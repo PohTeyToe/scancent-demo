@@ -28,7 +28,10 @@ function show(html){
   $('#close').focus({preventScroll:true})
 }
 $('#close').onclick=()=>modal.close()
-modal.onclick=e=>{if(e.target===modal)modal.close()}
+// Close only when the press also began outside, so selecting text past the edge keeps the dialog open.
+let pressedOutside=false
+modal.onpointerdown=e=>{pressedOutside=e.target===modal}
+modal.onclick=e=>{if(pressedOutside&&e.target===modal)modal.close()}
 $('#sources').onclick=()=>show(`
   <div class="eyebrow">Research notes · Toronto</div>
   <h2 id="title">Why these stops?</h2>
@@ -88,7 +91,7 @@ function setScene(choice){
   scenario=[site,hour,key].join('-')
   radio('[data-site]',b=>b.dataset.site===site)
   radio('[data-hour]',b=>+b.dataset.hour===hour)
-  const offer = shop ? {cone:'Ice cream', pizza:'Pizza', taco:'Tacos'}[shop.art] : null
+  const offer = shop ? {cone:'Ice cream', pizza:'Pizza', taco:'Taco'}[shop.art] : null
   $('#headline').innerHTML=offer ? `${time(hour)} exit.<br><em>${offer} time.</em>` : `${time(hour)} exit.<br><em>Skip the ad.</em>`
   $('#marquee').textContent='★  '+cinema.name+'  ★'
   const buttons=$('#shops')
